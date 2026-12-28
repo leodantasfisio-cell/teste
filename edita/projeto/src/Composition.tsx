@@ -41,6 +41,8 @@ import { Exercicio10 as ExercicioEstabilizacao10 } from "./estabilizacao/Exercic
 import { DURACAO_ESTABILIZACAO_10 } from "./estabilizacao/roteiro10";
 import { Exercicio11 as ExercicioEstabilizacao11 } from "./estabilizacao/Exercicio11";
 import { DURACAO_ESTABILIZACAO_11 } from "./estabilizacao/roteiro11";
+import { Exercicio13 as ExercicioEstabilizacao13 } from "./estabilizacao/Exercicio13";
+import { DURACAO_ESTABILIZACAO_13 } from "./estabilizacao/roteiro13";
 
 type Props = {};
 
@@ -250,6 +252,14 @@ export const MyComposition = () => {
         id="EstabilizacaoFuncional11"
         component={ExercicioEstabilizacao11}
         durationInFrames={DURACAO_ESTABILIZACAO_11 * 30}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="EstabilizacaoFuncional13"
+        component={ExercicioEstabilizacao13}
+        durationInFrames={DURACAO_ESTABILIZACAO_13 * 30}
         fps={30}
         width={1920}
         height={1080}
