@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POP vídeos de escoliose</title>
+<meta name="claude:search" content="Procedimento passo a passo para produzir os vídeos de exercícios de escoliose com esqueleto 3D: vídeo-modelo, briefing, imagens no Gemini, áudios na ElevenLabs, montagem com o Claude e revisão da prévia. Página de instrução em português com etapas numeradas, textos prontos para copiar e checklist de revisão, ilustrada com o esqueleto sentado e a coluna destacada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#161616);--ink:light-dark(#1c1c1c,#ece8e0);--mute:light-dark(#5d5d5d,#a9a49a);
+--line:light-dark(#e2e0dc,#2f2f2f);--studio:#2f2f30;--ivory:#efe9dc;--amb:#f2b84b;--amb-ink:light-dark(#8a5a00,#f2b84b);
+--panel:light-dark(#f4f3f1,#1f1f1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+code{overflow-wrap:anywhere;font-size:.9em;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left))}
+header{background:var(--studio);color:var(--ivory)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:40px 0}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+header p{color:#cfc9bc;max-width:46ch;margin:16px 0 0}
+header .tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 32px}
+header .tags span{border:1px solid #57575a;border-radius:20px;padding:3px 12px;font-size:14px}
+header img{display:block;width:100%;max-width:380px;justify-self:center}
+header figcaption{font-size:13px;color:#b9b3a6;text-align:center;padding:8px 0 20px}
+@media(max-width:720px){header .wrap{grid-template-columns:1fr}header img{max-width:260px}}
+main .wrap{display:grid;gap:44px;padding-block:44px 64px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.flow b{color:var(--amb-ink)}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:24px}
+.n{font:800 34px/1 Archivo,sans-serif;color:var(--amb-ink)}
+.step h2{font-size:24px;margin-bottom:10px}
+.step ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.who{font-size:14px;color:var(--mute);margin:-4px 0 10px}
+.copy{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.copy div{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.copy pre{margin:0;padding:12px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto}
+button{font:600 14px Inter,sans-serif;min-height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}
+td{border-top:1px solid var(--line);padding:8px 8px 8px 0;vertical-align:top}
+td:first-child{color:var(--mute);width:34%}
+.alert{border-left:4px solid var(--amb);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;margin-top:14px}
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;list-style:none;padding:0;margin:14px 0 0}
+.check li{border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 38px;position:relative}
+.check li::before{content:"";position:absolute;left:12px;top:14px;width:14px;height:14px;border:2px solid var(--amb-ink);border-radius:3px}
+@media(max-width:520px){.step{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Como produzir um vídeo de exercício de escoliose</h1>
+      <p>Do vídeo-modelo da fisioterapeuta ao vídeo final com o esqueleto 3D, os ossos destacados, a narração e o cronômetro. Seis etapas, sempre nesta ordem.</p>
+      <div class="tags"><span>Repositório: teste</span><span>Branch: videos_treinamento_escoliose</span><span>Logo ScolioFisio</span></div>
+    </div>
+    <figure style="margin:0">
+      <img src="esqueleto.jpg" alt="Esqueleto 3D sentado no banquinho, visto de costas, com a coluna e as mãos destacadas em amarelo">
+      <figcaption>Base visual: esqueleto 3D gerado no Gemini, com os ossos citados na narração acesos</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section>
+  <h3 style="font-size:18px;margin-bottom:10px">Quem faz o quê</h3>
+  <div class="flow">
+    <span><b>Você</b> manda o vídeo-modelo</span>
+    <span><b>Claude</b> escreve o briefing e os prompts</span>
+    <span><b>Você</b> gera as imagens no Gemini</span>
+    <span><b>Você</b> gera os áudios na ElevenLabs</span>
+    <span><b>Claude</b> monta e manda a prévia</span>
+    <span><b>Você</b> revisa e aprova</span>
+  </div>
+</section>
+
+<section class="step">
+  <div class="n">1</div>
+  <div>
+    <h2>Mandar o vídeo-modelo</h2>
+    <p class="who">Estagiária</p>
+    <ul>
+      <li>Abrir o Claude Code no repositório <code>teste</code>, branch <code>videos_treinamento_escoliose</code>. Se abrir em outro repositório, ele não acha os vídeos.</li>
+      <li>Enviar o vídeo gravado pela fisioterapeuta e o nome do exercício. Sem o nome, o Claude usa um provisório.</li>
+    </ul>
+    <div class="copy"><div>Mensagem para o Claude<button data-c="m1">Copiar</button></div><pre id="m1">Vamos fazer o vídeo [número] da série Estabilização Funcional. Este é o vídeo-modelo. Nome do exercício: [nome]. Mesmo padrão dos anteriores. Seja econômico em tokens.</pre></div>
+  </div>
+</section>
+
+<section class="step">
+  <div class="n">2</div>
+  <div>
+    <h2>Conferir o briefing</h2>
+    <p class="who">Claude escreve, estagiária confere com a fisioterapeuta</p>
+    <ul>
+      <li>O Claude assiste ao modelo e cria <code>edita/briefings/estabilizacao-funcional-video-N.md</code>.</li>
+      <li>O briefing traz: posição inicial, movimento, retorno, a vista do esqueleto (de costas sentado, em pé, de frente, de lado ou deitado), os prompts das imagens e o texto dos áudios.</li>
+      <li>Conferir principalmente o <strong>movimento</strong> e o <strong>lado</strong>. Erro aqui se repete em tudo depois.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="step">
+  <div class="n">3</div>
+  <div>
+    <h2>Gerar as imagens no Gemini</h2>
+    <p class="who">Estagiária, com os prompts do briefing</p>
+    <ul>
+      <li><strong>Imagem 1</strong> (posição inicial): gerar com o prompt do briefing. Se a vista já existe na série, anexar uma imagem antiga como referência de estilo.</li>
+      <li><strong>Imagens seguintes</strong>: abrir a imagem 1 e pedir só a mudança da pose. Os prompts começam com "From this image, keep…".</li>
+      <li>Enviar as imagens ao Claude, que salva em <code>public/esqueleto/estabilizacaoN/</code>.</li>
+    </ul>
+    <div class="alert"><strong>Antes de mandar, confira:</strong> o mesmo esqueleto, fundo, banquinho e câmera em todas; só a parte do corpo do exercício mudou; braço ou perna do lado certo; sem dedos ou ossos a mais. Se uma sair errada, gere só ela de novo.</div>
+  </div>
+</section>
+
+<section class="step">
+  <div class="n">4</div>
+  <div>
+    <h2>Gerar os áudios na ElevenLabs</h2>
+    <p class="who">Estagiária, com os textos do briefing</p>
+    <ul>
+      <li><strong>Áudio 1, abertura</strong>: nome do exercício e posição inicial.</li>
+      <li><strong>Áudio 2, exercício</strong>: o passo a passo do movimento.</li>
+      <li><strong>Áudio 3, encerramento</strong> e os avisos <em>faltam 30</em> e <em>faltam 10 segundos</em> já estão prontos e são reaproveitados.</li>
+      <li>Colar o texto com as marcas <code>&lt;break time="2s" /&gt;</code>: elas criam as pausas onde as imagens trocam.</li>
+    </ul>
+    <table>
+      <tr><td>Voz</td><td>Henrique</td></tr>
+      <tr><td>Modelo</td><td>Eleven Multilingual v2</td></tr>
+      <tr><td>Ajustes</td><td>Stability 70 · Similarity 75 · Style 0 · Speed 0,95</td></tr>
+      <tr><td>Arquivos</td><td>Baixar em MP3 e mandar os dois ao Claude, dizendo qual é o 1 e qual é o 2</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="step">
+  <div class="n">5</div>
+  <div>
+    <h2>Montagem pelo Claude</h2>
+    <p class="who">Claude</p>
+    <ul>
+      <li>Mede as pausas dos áudios e sincroniza cada frase com a imagem e o destaque certos.</li>
+      <li>Acende os ossos citados na frase: coluna e lombar em amarelo, mãos e pés em verde, costelas, escápulas e quadril em azul.</li>
+      <li>Coloca setas de movimento, legendas, o cronômetro de 60 s de sustentação com os avisos, a música de fundo, o logo ScolioFisio e o encerramento "inscreva-se".</li>
+      <li>Manda uma <strong>prévia</strong> antes do vídeo final.</li>
+    </ul>
+    <div class="copy"><div>Se for preciso pedir os destaques<button data-c="m2">Copiar</button></div><pre id="m2">Gere os destaques das imagens do vídeo [número]: acender [coluna / mãos / pés / braço / ...] em cada fase, nas mesmas cores dos vídeos anteriores, sincronizados com a frase da narração que fala daquela parte.</pre></div>
+  </div>
+</section>
+
+<section class="step">
+  <div class="n">6</div>
+  <div>
+    <h2>Revisar a prévia e fechar</h2>
+    <p class="who">Estagiária e fisioterapeuta</p>
+    <ul class="check">
+      <li>O movimento confere com o vídeo-modelo</li>
+      <li>O lado está correto em todas as imagens</li>
+      <li>Cada destaque acende quando a frase fala daquele osso</li>
+      <li>A legenda diz o mesmo que o áudio</li>
+      <li>O cronômetro e os avisos de 30 e 10 s aparecem</li>
+      <li>Volume da voz acima da música, sem cortes</li>
+    </ul>
+    <ul style="margin-top:14px">
+      <li>Mandar as correções ao Claude numa mensagem só, em lista. Ele refaz e manda nova prévia.</li>
+      <li>Aprovado: pedir o vídeo final e <strong>salvar o MP4 no Drive</strong>. O vídeo renderizado não fica guardado no repositório, só o código.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+</main>
+
+<script>
+{
+  for (const b of document.querySelectorAll('button[data-c]')) {
+    b.addEventListener('click', async () => {
+      const el = document.getElementById(b.dataset.c);
+      try { await navigator.clipboard.writeText(el.textContent); b.textContent = 'Copiado'; }
+      catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selecionado'; }
+      setTimeout(() => (b.textContent = 'Copiar'), 1600);
+    });
+  }
+}
+</script>
+</body>
+</html>
